@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Deteksi Karat Kopi",
+    "slug": "coffee-rust-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikasi memerlukan akses galeri untuk memilih foto daun.",
+          "cameraPermission": "Aplikasi memerlukan kamera untuk memotret daun."
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

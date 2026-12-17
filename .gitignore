@@ -1,0 +1,55 @@
+# =========================
+# Environment
+# =========================
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# =========================
+# React Native - Expo
+# =========================
+/app/node_modules/
+/app/.expo/
+/app/.expo-shared/
+/app/dist/
+/app/web-build/
+/app/.metro-health-check*
+
+# =========================
+# Python - Backend
+# =========================
+/backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =========================
+# Machine Learning
+# =========================
+/training/dataset/
+/training/datasets/
+/training/checkpoints/
+/training/runs/
+.ipynb_checkpoints/
+/training
+
+# =========================
+# Logs & Temporary Files
+# =========================
+*.log
+*.tmp
+*.swp
+*~
+
+# =========================
+# OS & Editor
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
