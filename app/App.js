@@ -155,6 +155,7 @@ export default function App() {
   };
 
   const info = result ? LABEL_INFO[result.label.toLowerCase()] || FALLBACK : null;
+  const isNotCoffee = result?.is_coffee_leaf === false ||result?.label?.toLowerCase() === "not_coffee_leaf";
 
   return (
     <SafeAreaView style={s.safe}>
@@ -200,29 +201,37 @@ export default function App() {
         {result && info && (
           <View style={[s.card, { backgroundColor: info.bg }]}>
             <Text style={[s.cardTitle, { color: info.color }]}>{info.title}</Text>
-            <Text style={[s.confidence, { color: info.color }]}>
-              {(result.confidence * 100).toFixed(1)}%
-              <Text style={s.confidenceLabel}> tingkat keyakinan</Text>
-            </Text>
-            <Text style={s.cardNote}>{info.note}</Text>
 
-            {result.uncertain && (
+            {!isNotCoffee && (
+              <Text style={[s.confidence, { color: info.color }]}>
+                {(result.confidence * 100).toFixed(1)}%
+                <Text style={s.confidenceLabel}> tingkat keyakinan</Text>
+              </Text>
+            )}
+
+            <Text style={s.cardNote}>
+              {isNotCoffee && result.message ? result.message : info.note}
+            </Text>
+
+            {!isNotCoffee && result.uncertain && (
               <Text style={s.warn}>
                 Keyakinan model rendah. Coba foto ulang dengan cahaya cukup dan daun memenuhi bingkai.
               </Text>
             )}
 
-            <View style={s.probs}>
-              {Object.entries(result.probabilities).map(([k, v]) => (
-                <View key={k} style={s.probRow}>
-                  <Text style={s.probName}>{k}</Text>
-                  <View style={s.barBg}>
-                    <View style={[s.barFill, { width: `${v * 100}%`, backgroundColor: info.color }]} />
+            {!isNotCoffee && Object.keys(result.probabilities).length > 0 && (
+              <View style={s.probs}>
+                {Object.entries(result.probabilities).map(([k, v]) => (
+                  <View key={k} style={s.probRow}>
+                    <Text style={s.probName}>{k}</Text>
+                    <View style={s.barBg}>
+                      <View style={[s.barFill, { width: `${v * 100}%`, backgroundColor: info.color }]} />
+                    </View>
+                    <Text style={s.probVal}>{(v * 100).toFixed(1)}%</Text>
                   </View>
-                  <Text style={s.probVal}>{(v * 100).toFixed(1)}%</Text>
-                </View>
-              ))}
-            </View>
+                ))}
+              </View>
+            )}
           </View>
         )}
 
