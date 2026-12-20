@@ -3,7 +3,7 @@
     224,
     224
   ],
-  "threshold": 0.75,
+  "threshold": 0.85,
   "positive_class": "1_coffee",
   "negative_class": "0_not_coffee"
 }
