@@ -1,6 +1,6 @@
 // Ganti dengan IP laptop di jaringan WiFi yang sama (cek: ipconfig / ifconfig).
 // Alamat ini juga bisa diubah langsung di dalam aplikasi.
-export const DEFAULT_API_URL = "https://gbrnafkara.tailbd66ab.ts.net:8433";
+export const DEFAULT_API_URL = "https://coffee-rust-api.vercel.app";
 
 // Tampilan hasil per nama kelas dari class_names.json (huruf kecil).
 // Kelas yang tidak ada di sini memakai tampilan "perlu perhatian".

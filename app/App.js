@@ -75,9 +75,19 @@ export default function App() {
       // }
       // setResult(await r.json());
 
-      const file = new ExpoFile(asset.uri)
-      const form = new FormData()
-      form.append('file', file)
+      const form = new FormData();
+      if (Platform.OS === "web") {
+        if (asset.file) {
+          form.append("file", asset.file);
+        } else {
+          const resp = await fetch(asset.uri);
+          const blob = await resp.blob();
+          form.append("file", blob, "leaf.jpg");
+        }
+      } else {
+        const file = new ExpoFile(asset.uri);
+        form.append("file", file);
+      }
 
       const r = await fetchWithTimeout(
         `${base}/predict`,
