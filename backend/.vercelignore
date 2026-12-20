@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+convert_to_tflite.py
+Dockerfile
+requirements-render.txt
+model/*.keras
