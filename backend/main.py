@@ -55,7 +55,13 @@ meta_file = MODEL_DIR / "model_meta.json"
 IMG_SIZE = tuple(json.loads(meta_file.read_text())["img_size"]) if meta_file.exists() else (224, 224)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODELS = ["gemini-3.8-flash", "gemini-flash-latest"]
+GEMINI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-latest",
+]
 
 infer_lock = threading.Lock()
 MAX_BYTES = 10 * 1024 * 1024
